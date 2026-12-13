@@ -44,9 +44,13 @@ Linux 下当前主要提供 x64 架构版本。
 
 你需要准备：
 
-- 一个可用的网易云 API 服务（必需）
+- 一个部署 Folia 网站的地方：Vercel、Cloudflare，或者一台能跑 Docker 的服务器
+- 想用 QQ 音乐：Vercel / Cloudflare 上用仓库自带的入口，只需配一个密钥；Docker 堆栈自带
+- 想用酷狗：Vercel / Cloudflare 上要自己部署一个 KuGouMusicApi；Docker 堆栈自带
+- 想用网易云：网易云不再随 Folia 发布，推荐社区模组 [folium-netease](https://github.com/irtrdr/folium-netease)，做法见各部署教程
 - 一组 AI 接口配置，用于 AI 主题生成（可选）
-- 想在 Web 版用酷狗或 QQ 音乐时，还要各自准备一个 API 服务；桌面版内置这两个音源，不需要单独部署
+
+没接某个平台时，歌词仍可以经「匿名歌词保底」从平台的网页接口取到。
 
 建议直接看这份按步骤写好的教程：
 
