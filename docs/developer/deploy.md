@@ -28,7 +28,7 @@ Folia 有两种主要运行方式：
 
 推荐用第三方维护的社区模组 [folium-netease](https://github.com/irtrdr/folium-netease)：同一个仓库发桌面版模组包、网页模块 `web.mjs`，以及 Docker 镜像 `ghcr.io/irtrdr/folium-netease-api`（网易云 API 服务，同时在 `/_folia/web.mjs` 提供模块）和一份 Compose 覆盖文件。逐步做法见 [部署 Web 版](/guide/deploy-vercel#netease) 和 [Docker 全栈部署](/guide/deploy-docker#接回网易云)。
 
-模块必须能被页面 `import()`：同源，或带 CORS 头和 JavaScript 的 MIME 类型。网易云 API 自己发出的静态文件不带 CORS 头，所以 Vercel / Cloudflare 上把 `web.mjs` 放进仓库的 `public/` 同源发出，`apiBase` 再指向 API 服务。
+模块必须能被页面 `import()`：同源，或带 CORS 头和 JavaScript 的 MIME 类型。网易云 API 自己发出的静态文件不带 CORS 头，所以 Vercel / Cloudflare 上把 `web.mjs` 放进仓库的 `public/` 同源发出，`apiBase` 再指向 API 服务。已经部署过 NeteaseCloudMusicApi Enhanced（api-enhanced，原来的 `VITE_NETEASE_API_BASE`）的，`apiBase` 直接填它的地址即可。
 
 ### 酷狗 API 的部署
 

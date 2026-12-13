@@ -69,7 +69,7 @@ VITE_QQ_API_BASE=http://localhost:3200
 VITE_FOLIA_WEB_SOURCES=[{"module":"/netease/web.mjs","apiBase":"https://netease-api.example.com"}]
 ```
 
-`web.mjs` 来自 [folium-netease](https://github.com/irtrdr/folium-netease) 的 Release，放在仓库的 `public/netease/web.mjs` 同源发出；`apiBase` 指向一个网易云 API 服务（例如它的镜像 `ghcr.io/irtrdr/folium-netease-api`）。
+`web.mjs` 来自 [folium-netease](https://github.com/irtrdr/folium-netease) 的 Release，放在仓库的 `public/netease/web.mjs` 同源发出；`apiBase` 指向一个网易云 API 服务：原来给 `VITE_NETEASE_API_BASE` 部署的 NeteaseCloudMusicApi Enhanced（api-enhanced）可以直接沿用，没有的话用它的镜像 `ghcr.io/irtrdr/folium-netease-api`。
 
 ### OpenAI 官方接口
 

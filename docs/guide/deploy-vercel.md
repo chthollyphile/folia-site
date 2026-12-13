@@ -46,7 +46,7 @@
 - Vercel 路线：一个 Vercel 账号；Cloudflare 路线：一个 Cloudflare 账号，以及本机可运行 Node.js 24 或更高版本
 - 想用 QQ 音乐：一个随机字符串作为 `QQ_SESSION_SECRET`（例如 `openssl rand -hex 32` 的输出）
 - 想用酷狗：一个可访问的 KuGouMusicApi 地址
-- 想用网易云：一台能跑 Docker 的服务器（运行网易云 API），见下文
+- 想用网易云：一个网易云 API，可以是以前部署过的 api-enhanced，或者一台能跑 Docker 的服务器，见下文
 - 想用 AI 主题：Gemini Key，或者 OpenAI / DeepSeek / 其他兼容接口的 Key、URL、模型名
 
 ## QQ 音乐
@@ -107,11 +107,15 @@ VITE_KUGOU_API_BASE=https://your-kugou-api.example.com
 - 网页音源模块 `web.mjs`（在它的 [Releases](https://github.com/irtrdr/folium-netease/releases) 里）：Folia 网页版启动时加载它，网易云就出现在平台列表里；
 - Docker 镜像 `ghcr.io/irtrdr/folium-netease-api`：模块要请求的网易云 API 服务。
 
-Vercel 和 Cloudflare 上不能运行这个 API，需要放在一台能跑 Docker 的服务器上。
+Vercel 和 Cloudflare 上不能运行这个镜像，需要放在一台能跑 Docker 的服务器上；已经有 api-enhanced 部署的可以直接用它。
 
 ### 第 1 步：运行网易云 API
 
-在服务器上：
+::: tip 已经有 api-enhanced 部署
+如果你以前给 Folia 部署过 NeteaseCloudMusicApi Enhanced（api-enhanced，也就是原来填在 `VITE_NETEASE_API_BASE` 里的那个地址），它还能用，直接把它的地址当作第 3 步的 `apiBase`，跳过这一步。
+:::
+
+没有的话，在服务器上运行 folium-netease 的镜像：
 
 ```bash
 docker run -d --name folium-netease-api --restart unless-stopped \
